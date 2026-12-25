@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<!--
+  Brand Studio · working prototype
+  Author: Samir Vijay Kumar
+  © 2026 Samir Vijay Kumar. All rights reserved.
+  Unofficial concept. Not affiliated with, or endorsed by, Daskalos, Emeritus or any university.
+  The partner universities and people shown here are fictional.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brand Studio · prototype · unofficial concept by Samir Vijay Kumar</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2329292B'/%3E%3Ctext x='16' y='23.5' text-anchor='middle' font-family='Georgia,Times New Roman,serif' font-size='22' font-weight='700' fill='%23FAF7F2'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Montserrat:wght@400;500;600;700;800&family=Nunito:wght@700;800&display=swap">
+<style>
+:root{
+  --paper:#FAF7F2;--sand:#F2ECE3;--card:#fff;--ink:#29292B;--muted:#6B645C;--line:#E3DACD;--line2:#D2C6B6;
+  --accent:#2F4BB8;--accent-soft:#E7EBF8;--ok:#1E7A4C;--ok-soft:#E3F2EA;--warn:#B54708;--warn-soft:#FDF0E1;--bad:#B42318;--bad-soft:#FBE7E5;
+  --serif:"Fraunces",Georgia,serif;--sans:"Montserrat",system-ui,sans-serif;
+  --r:14px;--ease:cubic-bezier(.2,.7,.2,1)
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.app{display:grid;grid-template-columns:220px 1fr;grid-template-rows:auto 1fr;height:100%}
+.unoff{grid-column:1/-1;background:var(--ink);color:#EDE7DD;font-size:11.5px;text-align:center;padding:5px 12px;letter-spacing:.01em}
+aside{border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:4px;background:var(--paper);overflow:auto}
+.logo{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.1;padding:4px 10px 2px}
+.logo-sub{font-size:11.5px;color:var(--muted);padding:0 10px 16px}
+.nav{all:unset;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:var(--muted);font-weight:500;cursor:pointer}
+.nav svg{width:18px;height:18px;flex:none}
+.nav:hover{background:var(--sand);color:var(--ink)}
+.nav[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.nav .badge{margin-left:auto;background:var(--warn);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:0 7px}
+.nav[aria-current="page"] .badge{background:var(--paper);color:var(--ink)}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px 10px 4px;border-top:1px solid var(--line)}
+.av{width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:12px;flex:none}
+.me b{display:block;font-size:13px}.me span{font-size:11.5px;color:var(--muted)}
+main{overflow:auto;padding:26px 32px 40px;position:relative}
+.view{display:none;max-width:1120px;animation:in .35s var(--ease)}
+.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.head{display:flex;align-items:flex-end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.head h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.1;margin:0;letter-spacing:-.01em}
+.head p{margin:4px 0 0;color:var(--muted)}
+.head .act{margin-left:auto;display:flex;gap:8px}
+.btn{border:0;background:var(--ink);color:var(--paper);border-radius:99px;padding:10px 18px;font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;gap:8px;transition:transform .15s var(--ease),opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line2)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.acc{background:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h2,.h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 12px;font-weight:700}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1.6fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;background:var(--sand)}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}.chip.warn{background:var(--warn-soft);color:var(--warn)}.chip.bad{background:var(--bad-soft);color:var(--bad)}.chip.acc{background:var(--accent-soft);color:var(--accent)}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.muted{color:var(--muted)}.small{font-size:12.5px}
+
+/* Calendar */
+.cal{display:grid;grid-template-columns:190px repeat(6,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.cal>div{padding:10px;border-top:1px solid var(--line);border-left:1px solid var(--line);min-height:62px}
+.cal .mh{min-height:0;font-size:12px;font-weight:700;color:var(--muted);border-top:0;background:var(--paper)}
+.cal .cn{border-left:0;font-weight:600;display:flex;gap:10px;align-items:flex-start}
+.cal .cn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cal>div:nth-child(-n+7){border-top:0}
+.cal>div:nth-child(7n+1){border-left:0}
+.ev{all:unset;display:block;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:600;margin-bottom:4px;cursor:pointer;line-height:1.3}
+.ev small{display:block;font-weight:500;opacity:.8;font-size:11px}
+.ev:hover{filter:brightness(.96)}
+.ev.big{color:#fff}
+.today{position:relative}
+.needs .item{all:unset;display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;border:1px solid var(--line);margin-bottom:8px;cursor:pointer;width:calc(100% - 26px)}
+.needs .item:hover{border-color:var(--ink)}
+.needs .item b{display:block}
+.needs .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;font-weight:800}
+.live{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.live .t{all:unset;cursor:pointer;display:block}
+.live .t .kvw{aspect-ratio:4/5;border-radius:10px;overflow:hidden}
+.live .t>p{margin:8px 0 0;font-size:12.5px;font-weight:600}
+.live .t>p>span{font-size:12px;color:var(--muted);font-weight:500}
+
+/* Key visual */
+.kv{container-type:size;position:relative;width:100%;height:100%;overflow:hidden;color:#fff;font-family:var(--sans);isolation:isolate}
+.kv .bg{position:absolute;inset:0;z-index:-2}
+.kv .photo{position:absolute;inset:0;z-index:-1}
+.kv .scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 100%);opacity:0;transition:opacity .5s var(--ease)}
+.kv.scrimmed .scrim{opacity:1}
+.kv .in{position:absolute;inset:7cqmin;display:flex;flex-direction:column}
+.kv .lock{display:flex;align-items:center;gap:2.4cqmin}
+.kv .mono{width:9cqmin;height:9cqmin;border-radius:1.6cqmin;display:grid;place-items:center;font-weight:800;font-size:4.6cqmin;background:#fff}
+.kv .lname{font-size:3.1cqmin;font-weight:700;line-height:1.15}
+.kv .lname small{display:block;font-weight:500;opacity:.9;font-size:2.6cqmin}
+.kv .txt{margin-top:auto}
+.kv .tag{display:inline-block;font-size:2.8cqmin;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.8cqmin 2cqmin;border-radius:99px;background:rgba(255,255,255,.92);margin-bottom:2.6cqmin}
+.kv h3{margin:0 0 2.4cqmin;font-size:8.6cqmin;line-height:1.02;letter-spacing:-.01em;transition:color .5s}
+.kv .sub{font-size:3.4cqmin;margin:0 0 3cqmin;font-weight:500;opacity:.95}
+.kv .pl{font-size:2.9cqmin;margin:0 0 3cqmin;padding:1.4cqmin 2.2cqmin;border-left:.7cqmin solid #fff;background:rgba(0,0,0,.28);border-radius:.8cqmin;font-weight:600;display:none}
+.kv.parent .pl{display:block;animation:in .4s var(--ease)}
+.kv .cta{display:inline-block;background:#fff;font-weight:700;font-size:3.2cqmin;padding:1.8cqmin 3.4cqmin;border-radius:99px}
+.kv .end{display:flex;justify-content:space-between;align-items:flex-end;gap:2cqmin}
+.kv .with{font-size:2.4cqmin;opacity:.9;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.kv.lowc h3,.kv.lowc .sub{color:rgba(255,255,255,.88)}
+/* campus type */
+.kv.hg h3{font-family:var(--serif);font-weight:600}
+.kv.nv h3{font-family:var(--sans);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;font-size:7.4cqmin}
+.kv.kb h3{font-family:"Nunito",var(--sans);font-weight:800}
+/* wide formats */
+@container (min-aspect-ratio: 3/2){
+  .kv h3{font-size:10cqmin}.kv.nv h3{font-size:8.6cqmin}
+  .kv .in{inset:7cqmin 5cqmin}
+  .kv .txt{max-width:62%}
+  .kv .sub{font-size:4.4cqmin}.kv .pl{font-size:3.6cqmin}.kv .cta{font-size:4cqmin}
+  .kv .tag{font-size:3.4cqmin}.kv .lname{font-size:4.4cqmin}.kv .lname small{font-size:3.6cqmin}.kv .mono{width:12cqmin;height:12cqmin;font-size:6cqmin}.kv .with{font-size:3.4cqmin}
+}
+@container (max-aspect-ratio: 1/2){
+  .kv h3{font-size:12cqmin}.kv.nv h3{font-size:10.6cqmin}.kv .sub{font-size:5cqmin}.kv .cta{font-size:4.8cqmin}.kv .tag{font-size:4.2cqmin}.kv .pl{font-size:4.4cqmin}.kv .lname{font-size:4.8cqmin}.kv .lname small{font-size:4cqmin}.kv .mono{width:13cqmin;height:13cqmin;font-size:6.6cqmin}.kv .with{font-size:3.8cqmin}
+}
+
+/* Brief */
+.field{margin-bottom:16px}
+.field>label,.field>.lbl{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.inp{width:100%;border:1.5px solid var(--line2);border-radius:10px;padding:10px 12px;font:inherit;background:#fff}
+.inp:focus{border-color:var(--ink);outline:none}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:1.5px solid var(--line2);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.pill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.setup .row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.setup .row:first-of-type{border-top:0}
+.setup .n{width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;flex:none;font-size:12px}
+.setup b{display:block}
+
+/* Kits */
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.tab{border:1.5px solid var(--line2);background:#fff;border-radius:99px;padding:7px 14px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.tab[aria-selected="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw div{width:86px}
+.sw i{display:block;height:56px;border-radius:10px;border:1px solid rgba(0,0,0,.08);margin-bottom:6px}
+.sw b{display:block;font-size:12px}.sw span{font-size:11.5px;color:var(--muted)}
+.lockbox{border:1.5px dashed var(--line2);border-radius:12px;padding:22px;display:flex;align-items:center;gap:14px;position:relative;background:#fff}
+.lockbox .mono{width:48px;height:48px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px}
+.lockbox .nm{font-weight:700;font-size:16px;line-height:1.2}
+.lockbox .nm small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.lockbox .cs{position:absolute;inset:8px;border:1px dashed var(--warn);border-radius:8px;pointer-events:none}
+.lockbox .cs span{position:absolute;top:-9px;right:10px;background:#fff;color:var(--warn);font-size:10.5px;font-weight:700;padding:0 4px}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dd div{border-radius:10px;padding:10px 12px;font-size:13px}
+.dd .y{background:var(--ok-soft)}.dd .n{background:var(--bad-soft)}
+.dd b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.typeS{font-size:34px;line-height:1.05;margin:4px 0 6px}
+ul.clean{margin:0;padding-left:18px}ul.clean li{margin:4px 0}
+
+/* Studio */
+.studio{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:22px;align-items:start}
+.canvas{position:relative}
+.canvas .kvw{aspect-ratio:4/5;border-radius:12px;overflow:hidden;box-shadow:0 24px 50px -28px rgba(41,41,43,.55)}
+.canvas .meta{display:flex;justify-content:space-between;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.swap{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;margin-bottom:6px;font-size:13px;transition:background .4s}
+.check .i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none;color:#fff;transition:background .4s}
+.check.pass{background:var(--ok-soft)}.check.pass .i{background:var(--ok)}
+.check.fail{background:var(--bad-soft)}.check.fail .i{background:var(--bad)}
+.check b{display:block}
+.check .fix{all:unset;cursor:pointer;color:var(--accent);font-weight:700;text-decoration:underline;font-size:12.5px;margin-top:2px;display:inline-block}
+.score{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.meter{flex:1;height:8px;border-radius:99px;background:var(--sand);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .6s var(--ease)}
+.formats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end}
+.fmt{text-align:center}
+.fmt .kvw{border-radius:7px;overflow:hidden;margin:0 auto;box-shadow:0 8px 18px -12px rgba(41,41,43,.6)}
+.fmt b{display:block;font-size:12px;margin-top:6px}.fmt span{font-size:11px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:all .35s var(--ease);z-index:50;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Approvals */
+.appr{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:#fff}
+.appr .th{width:54px;height:68px;border-radius:7px;overflow:hidden;flex:none}
+.appr b{display:block}
+.appr .when{font-size:12.5px;color:var(--muted)}
+.appr .st{margin-left:auto;text-align:right}
+.clock{display:flex;gap:18px;margin-top:6px;font-size:12.5px}
+.clock span b{display:inline;font-weight:700}
+.vers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.vers .kvw{aspect-ratio:4/5;border-radius:10px;overflow:hidden;position:relative}
+.pin{position:absolute;width:26px;height:26px;border-radius:50% 50% 50% 0;background:var(--warn);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;transform:rotate(-45deg);box-shadow:0 4px 10px rgba(0,0,0,.25);z-index:3}
+.pin span{transform:rotate(45deg)}
+.cmt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px;background:#fff}
+.cmt .who{font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.cmt.done{opacity:.65}.cmt.done p{text-decoration:line-through}
+.cmt p{margin:0}
+
+/* Partner phone */
+.pv{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.phone{width:340px;height:690px;border-radius:46px;background:#1d1d1f;padding:11px;box-shadow:0 30px 60px -24px rgba(41,41,43,.55)}
+.scr{width:100%;height:100%;border-radius:36px;background:#fff;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.scr .sb{display:flex;justify-content:space-between;padding:12px 22px 4px;font-size:12px;font-weight:700}
+.scr .ph{padding:6px 18px 10px;border-bottom:1px solid var(--line)}
+.scr .ph b{display:block;font-size:15px}.scr .ph span{font-size:11.5px;color:var(--muted)}
+.car{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--paper)}
+.car .slide{position:absolute;inset:16px 16px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .45s var(--ease),opacity .45s}
+.car .slide .kvw{border-radius:8px;overflow:hidden;box-shadow:0 10px 22px -14px rgba(0,0,0,.6);position:relative}
+.car .slide p{margin:8px 0 0;font-size:12px;font-weight:600}
+.carnav{display:flex;align-items:center;justify-content:space-between;padding:8px 16px}
+.carnav button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font-weight:700}
+.dots{display:flex;gap:5px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--line2)}.dots i.on{background:var(--ink);width:16px;border-radius:99px}
+.pfoot{padding:10px 16px 18px;display:flex;gap:8px}
+.pfoot .btn{flex:1;justify-content:center;white-space:nowrap;padding:10px;font-size:13px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.15);padding:18px;transform:translateY(105%);transition:transform .4s var(--ease);z-index:5}
+.sheet.on{transform:none}
+.sheet textarea{width:100%;height:70px;border:1.5px solid var(--line2);border-radius:10px;padding:10px;font:inherit;resize:none;margin:8px 0}
+.done-scr{position:absolute;inset:0;background:#fff;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;gap:8px}
+.done-scr.on{display:flex;animation:in .4s var(--ease)}
+.tick{width:72px;height:72px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin-bottom:8px}
+.tick svg{width:36px;height:36px;stroke:#fff;stroke-width:3.4;fill:none;stroke-dasharray:40;stroke-dashoffset:40}
+.done-scr.on .tick svg{animation:draw .6s .15s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pvnote h2{font-family:var(--serif);font-weight:600;font-size:24px;margin:0 0 8px}
+.pvnote ul{padding-left:18px;color:var(--muted)}.pvnote li{margin:6px 0}
+
+/* Results */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.kpi b{display:block;font-family:var(--serif);font-size:32px;font-weight:600;line-height:1.1}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.bars .r{display:grid;grid-template-columns:90px 1fr 46px;gap:10px;align-items:center;margin:9px 0;font-size:13px}
+.bars .tr{height:12px;background:var(--sand);border-radius:99px;overflow:hidden}
+.bars .tr i{display:block;height:100%;border-radius:99px;width:0;transition:width .9s var(--ease)}
+.msg{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:13px;align-items:center}
+.msg:first-of-type{border-top:0}
+.msg em{font-style:normal;font-weight:600}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}
+  aside{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px 10px;gap:4px}
+  .logo,.logo-sub,.me{display:none}
+  .nav{white-space:nowrap;padding:8px 12px}
+  .nav svg{display:none}
+  main{padding:18px 16px 40px}
+  .g2,.g3,.studio,.pv,.vers,.kpis{grid-template-columns:1fr}
+  .cal{grid-template-columns:120px repeat(6,minmax(90px,1fr));overflow-x:auto}
+  .calwrap{overflow-x:auto}
+  .cal{min-width:720px}
+  .formats{grid-template-columns:repeat(2,1fr)}
+  .live{grid-template-columns:repeat(3,1fr)}
+  .phone{margin:0 auto;transform:scale(.92);transform-origin:top center}
+  .head .act{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="unoff">Unofficial concept by Samir Vijay Kumar. Not affiliated with Daskalos, Emeritus or any university. Universities and people are fictional.</div>
+  <aside aria-label="Studio navigation">
+    <div class="logo">Brand Studio</div>
+    <div class="logo-sub">for the Daskalos creative team</div>
+    <button class="nav" data-go="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar<span class="badge" id="needsBadge">3</span></button>
+    <button class="nav" data-go="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>New brief</button>
+    <button class="nav" data-go="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><circle cx="16.5" cy="16.5" r="3.5"/></svg>Brand kits</button>
+    <button class="nav" data-go="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg>Studio</button>
+    <button class="nav" data-go="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4L19 6"/></svg>Approvals</button>
+    <button class="nav" data-go="6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg>Partner view</button>
+    <button class="nav" data-go="7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Results</button>
+    <div class="me"><div class="av">AR</div><div><b>Ananya Rao</b><span>Creative Design Head</span></div></div>
+  </aside>
+  <main id="main">
+
+  <!-- 1 Calendar -->
+  <section class="view" data-view="1" aria-label="Calendar">
+    <div class="head"><div><h1>Admissions season</h1><p>January to June 2027 · 3 partner campuses · 9 campaigns</p></div>
+      <div class="act"><button class="btn" data-go="2">+ New brief</button></div></div>
+    <div class="calwrap"><div class="cal" id="cal"></div></div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card needs"><h2>Needs you today</h2><div id="needs"></div></div>
+      <div class="card"><h2>Live now</h2><div class="live" id="live"></div></div>
+    </div>
+  </section>
+
+  <!-- 2 Brief -->
+  <section class="view" data-view="2" aria-label="New brief">
+    <div class="head"><div><h1>New brief</h1><p>Five answers. The studio sets up the rest.</p></div></div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="field"><label for="bName">Campaign</label><input class="inp" id="bName" value="Open Day, March"></div>
+        <div class="field"><span class="lbl">Campus</span><div class="pills" id="bCampus" data-single></div></div>
+        <div class="field"><span class="lbl">Goal</span><div class="pills" data-single><button class="pill" aria-pressed="true">Open Day sign-ups</button><button class="pill" aria-pressed="false">Applications</button><button class="pill" aria-pressed="false">Scholarship awareness</button></div></div>
+        <div class="field"><span class="lbl">Speak to</span><div class="pills" id="bAud"><button class="pill" aria-pressed="true">Students, 17 to 19</button><button class="pill" aria-pressed="true" data-parent>Parents</button><button class="pill" aria-pressed="false">Working graduates</button></div></div>
+        <div class="field"><span class="lbl">Channels</span><div class="pills" id="bCh"><button class="pill" aria-pressed="true">Instagram</button><button class="pill" aria-pressed="true">WhatsApp</button><button class="pill" aria-pressed="true">Email</button><button class="pill" aria-pressed="true">Event</button><button class="pill" aria-pressed="false">Outdoor</button><button class="pill" aria-pressed="false">Print</button></div></div>
+        <div class="grid" style="grid-template-columns:1fr 1fr">
+          <div class="field"><label for="bLive">Go live</label><input class="inp" id="bLive" value="10 Feb 2027"></div>
+          <div class="field"><label for="bEvent">Event day</label><input class="inp" id="bEvent" value="Sat 6 Mar 2027"></div>
+        </div>
+        <div class="field" style="margin:0"><label for="bMsg">Key message</label><input class="inp" id="bMsg" value="The same degree, and a campus close to home."></div>
+      </div>
+      <div class="card setup"><h2>Set up for you</h2>
+        <div class="row"><span class="n">1</span><div><b id="sKit">Brand kit</b><span class="muted small">Home brand, India layer and "With Daskalos" endorsement</span></div></div>
+        <div class="row"><span class="n">2</span><div><b id="sFmt">8 formats</b><span class="muted small" id="sFmtL"></span></div></div>
+        <div class="row"><span class="n">3</span><div><b id="sAppr">Approver</b><span class="muted small" id="sApprL"></span></div></div>
+        <div class="row"><span class="n">4</span><div><b id="sParent">Parent line required</b><span class="muted small" id="sParentL">Fees in ₹ and degree recognition, because parents are in the audience</span></div></div>
+        <div class="row"><span class="n">5</span><div><b>On the calendar</b><span class="muted small">Assets due 3 Feb, a week before go-live</span></div></div>
+        <button class="btn" style="margin-top:12px;width:100%;justify-content:center" id="toStudio">Open in Studio →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Kits -->
+  <section class="view" data-view="3" aria-label="Brand kits">
+    <div class="head"><div><h1>Brand kits</h1><p>Each university keeps its home look. The India layer is set once, here.</p></div></div>
+    <div class="tabs" role="tablist" id="kitTabs"></div>
+    <div id="kitBody"></div>
+  </section>
+
+  <!-- 4 Studio -->
+  <section class="view" data-view="4" aria-label="Studio">
+    <div class="head"><div><h1 id="stTitle">Open Day, March</h1><p id="stSub"></p></div>
+      <div class="act"><button class="btn acc" id="sendBtn" disabled>Send for approval</button></div></div>
+    <div class="swap" id="swap" aria-label="Show this campaign for another campus"></div>
+    <div class="studio">
+      <div class="canvas"><div class="kvw" id="kvMain"></div><div class="meta"><span>Key visual · 4:5</span><span id="kvVer">v1 · edited just now</span></div></div>
+      <div>
+        <div class="card" style="margin-bottom:16px"><h2>Brand checks</h2>
+          <div class="score"><div class="meter"><i id="meter"></i></div><b id="scoreTxt"></b></div>
+          <div id="checks"></div>
+        </div>
+        <div class="card"><h2>Formats, adapted from the key visual</h2><div class="formats" id="formats"></div>
+          <p class="muted small" style="margin:12px 0 0">Fix something once and every format updates. 8 of 12 shown.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Approvals -->
+  <section class="view" data-view="5" aria-label="Approvals">
+    <div class="head"><div><h1>Approvals</h1><p>Each partner's local time is shown, so no one is chased at 3 am.</p></div></div>
+    <div id="apprList"></div>
+    <div class="card" style="margin-top:16px"><h2>Scholarship push · Harrowgate · v1 and v2</h2>
+      <div class="vers">
+        <div><div class="kvw" id="v1"></div><p class="small muted" style="margin:6px 0 0">v1 · 2 comments from Harrowgate</p></div>
+        <div><div class="kvw" id="v2"></div><p class="small muted" style="margin:6px 0 0">v2 · both changes made</p></div>
+        <div><div class="cmt done"><div class="who">Eleanor Hughes · Harrowgate, London · pin 1</div><p>Please use a campus photo rather than the stock one.</p></div>
+          <div class="cmt done"><div class="who">Eleanor Hughes · pin 2</div><p>The crest needs its full clear space.</p></div>
+          <div class="cmt"><div class="who">Ananya Rao · Daskalos</div><p>Both done in v2. Sent at 6:05 pm IST, when it's 12:35 pm in London.</p></div>
+          <button class="btn ghost" data-go="6" style="margin-top:4px">See what partners see →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Partner phone -->
+  <section class="view" data-view="6" aria-label="Partner view">
+    <div class="head"><div><h1>Partner view</h1><p id="pvSub">What the university's brand team sees: a link, no login.</p></div></div>
+    <div class="pv">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span id="pvClock">7:42</span><span>●●● ▮</span></div>
+        <div class="ph"><b id="pvTitle">Open Day, March</b><span id="pvFrom">From the Daskalos creative team · 8 assets</span></div>
+        <div class="car" id="car"></div>
+        <div class="carnav"><button id="prev" aria-label="Previous format">‹</button><div class="dots" id="dots"></div><button id="next" aria-label="Next format">›</button></div>
+        <div style="padding:0 16px"><span class="chip ok" id="pvChecks">✓ Passed all brand checks</span></div>
+        <div class="pfoot"><button class="btn ghost" id="askBtn">Ask for changes</button><button class="btn" id="apprBtn">Approve all</button></div>
+        <div class="sheet" id="sheet"><b>What should change?</b><textarea id="ask" aria-label="Your comment">Could the date be bigger on the WhatsApp version?</textarea><div style="display:flex;gap:8px"><button class="btn ghost" id="sheetX" style="flex:1;justify-content:center">Cancel</button><button class="btn" id="sheetGo" style="flex:1;justify-content:center">Send</button></div></div>
+        <div class="done-scr" id="doneScr"><div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b style="font-size:18px" id="doneT">Approved</b><span class="muted small" id="doneS">The Daskalos team has been told. Assets go live on 10 Feb.</span></div>
+      </div></div>
+      <div class="pvnote"><h2>Approve between meetings</h2>
+        <ul><li>Opens from an email or WhatsApp link, with nothing to install and no password</li><li>Swipe through every format and see that brand checks have passed</li><li>Approve everything at once, or ask for one change in plain words</li><li>The Daskalos team gets the answer at once, with a time in India</li></ul>
+        <button class="btn ghost" data-go="5">← Back to approvals</button></div>
+    </div>
+  </section>
+
+  <!-- 7 Results -->
+  <section class="view" data-view="7" aria-label="Results">
+    <div class="head"><div><h1>Results · Open Day, February</h1><p>Harrowgate, Mumbai · held Sat 13 Feb 2027</p></div>
+      <div class="act"><button class="btn" id="reuse">Reuse this idea for Kestrel Bay →</button></div></div>
+    <div class="kpis">
+      <div class="card kpi"><b>412</b><span>Sign-ups, against a goal of 350</span></div>
+      <div class="card kpi"><b>286</b><span>Came on the day (69%)</span></div>
+      <div class="card kpi"><b>2.1 days</b><span>Brief to live, down from 9</span></div>
+      <div class="card kpi"><b>14</b><span>Outreach staff used the asset pack</span></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h2>Sign-ups by city</h2><div class="bars" id="bars"></div></div>
+      <div class="card"><h2>What worked</h2>
+        <div class="msg"><span><em>"Same degree, closer to home"</em><br><span class="muted small">Parent line · WhatsApp</span></span><span class="chip ok">2.0× in Pune</span></div>
+        <div class="msg"><span><em>"Meet the faculty from London"</em><br><span class="muted small">Student line · Instagram</span></span><span class="chip ok">1.6×</span></div>
+        <div class="msg"><span><em>"Scholarships up to 50%"</em><br><span class="muted small">Email subject</span></span><span class="chip acc">41% open rate</span></div>
+        <div class="msg"><span><em>"Study abroad, at home"</em><br><span class="muted small">Retired · off-brand phrase</span></span><span class="chip bad">0.6×</span></div>
+      </div>
+    </div>
+  </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* Brand Studio prototype · Samir Vijay Kumar · All rights reserved. */
+(function(){
+"use strict";
+var C={
+  hg:{name:"Harrowgate University",short:"Harrowgate",city:"Mumbai",home:"London, UK",tz:"London",off:-5.5,m:"H",
+      c:"#1F4D3A",c2:"#2E6B52",light:"#E4EDE7",acc:"#C9A227",appr:"Eleanor Hughes",
+      head:"A Harrowgate degree, a short ride from home.",tag:"Open Day · Mumbai",
+      pl:"Same degree as our UK campus · Fees from ₹21 lakh a year",
+      voice:"Measured, warm, a little formal. Plain English. Let the 200-year history show without saying 'prestigious'.",
+      yes:"\u201cYour degree, the same as in Harrowgate.\u201d",no:"\u201cWorld-class\u201d, \u201cabroad at home\u201d",type:"Fraunces, semibold",typeF:"var(--serif)",typeW:600,
+      sw:[["Harrow green","#1F4D3A"],["Moss","#2E6B52"],["Crest gold","#C9A227"],["Mist","#E4EDE7"]]},
+  nv:{name:"Northvale Institute of Technology",short:"Northvale Tech",city:"Mumbai",home:"Boston, US",tz:"Boston",off:-10.5,m:"N",
+      c:"#B3261E",c2:"#7E1A15",light:"#F6E3E1",acc:"#F2B8B5",appr:"Marcus Bell",
+      head:"Your Boston degree. Starts in Mumbai.",tag:"Open Day · Mumbai",
+      pl:"Same degree as Boston · Fees from ₹24 lakh a year",
+      voice:"Direct, confident, builder energy. Short sentences. Show what students make, not rankings.",
+      yes:"\u201cBuild it in Mumbai. Graduate with a Boston degree.\u201d",no:"\u201cForeign university\u201d, rank claims",type:"Montserrat ExtraBold, caps",typeF:"var(--sans)",typeW:800,
+      sw:[["Vale red","#B3261E"],["Brick","#7E1A15"],["Blush","#F2B8B5"],["Paper","#F6E3E1"]]},
+  kb:{name:"Kestrel Bay University",short:"Kestrel Bay",city:"Gurugram",home:"Sydney, Australia",tz:"Sydney",off:5.5,m:"K",
+      c:"#0E6BA8",c2:"#0A4D7A",light:"#E0EEF7",acc:"#F4A259",appr:"Mia Thompson",
+      head:"Study the Kestrel Bay way. In Gurugram.",tag:"Open Day · Gurugram",
+      pl:"Same degree as our Sydney campus · Fees from ₹19 lakh a year",
+      voice:"Friendly, open, outdoorsy. Talk like a senior student, not a prospectus.",
+      yes:"\u201cCome see the campus. Bring your parents.\u201d",no:"Formal Latin mottos, \u201cesteemed\u201d",type:"Nunito, extra bold, rounded",typeF:"Nunito,var(--sans)",typeW:800,
+      sw:[["Bay blue","#0E6BA8"],["Deep bay","#0A4D7A"],["Sunset","#F4A259"],["Foam","#E0EEF7"]]}
+};
+var S={view:1,campus:"nv",scrim:false,parent:false,kit:"nv",slide:0,approved:false,asked:false,fixedCount:0};
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function toast(t){var e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},2600)}
+
+/* key visual, drawn with CSS: an abstract campus arch on a sunlit band, with no photos or real marks */
+var kvN=0;function kv(k,o){o=o||{};var c=C[k];var gid='g'+k+(kvN++);
+  var cls="kv "+k+(o.scrim?" scrimmed":" lowc")+(o.parent?" parent":"");
+  var photo="radial-gradient(120% 70% at 75% 20%,"+c.light+" 0 22%,transparent 50%),"+
+    "linear-gradient(180deg,transparent 0 40%,"+c.c2+" 40% 41%,transparent 41%),"+
+    "radial-gradient(60% 45% at 30% 62%,rgba(255,255,255,.55),transparent 70%)";
+  var arch='<svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax slice" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.9" aria-hidden="true">'+
+    '<rect x="0" y="0" width="200" height="250" fill="url(#'+gid+')"/>'+
+    '<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c.light+'"/><stop offset=".55" stop-color="'+c.acc+'" stop-opacity=".55"/><stop offset="1" stop-color="'+c.c+'"/></linearGradient></defs>'+
+    '<path d="M28 250V120a42 42 0 0 1 84 0v130" fill="'+c.c2+'" opacity=".55"/>'+
+    '<path d="M44 250V124a26 26 0 0 1 52 0v126" fill="'+c.light+'" opacity=".55"/>'+
+    '<path d="M120 250V150a30 30 0 0 1 60 0v100" fill="'+c.c+'" opacity=".6"/>'+
+    '<circle cx="160" cy="58" r="22" fill="#fff" opacity=".55"/>'+
+    '<path d="M0 214h200v36H0z" fill="'+c.c+'" opacity=".55"/>'+
+    '</svg>';
+  return '<div class="'+cls+'" role="img" aria-label="'+c.short+' key visual: '+c.head+'">'+
+    '<div class="bg" style="background:'+c.c+'"></div>'+arch+'<div class="scrim"></div>'+
+    '<div class="in"><div class="lock"><span class="mono" style="color:'+c.c+'">'+c.m+'</span><span class="lname">'+c.name+'<small>'+c.city+' campus</small></span></div>'+
+    '<div class="txt"><span class="tag" style="color:'+c.c+'">'+c.tag+'</span><h3>'+c.head+'</h3>'+
+    '<p class="sub">Sat 6 March · 10 am to 4 pm · Meet faculty and students</p><p class="pl">'+c.pl+'</p>'+
+    '<div class="end"><span class="cta" style="color:'+c.c+'">Book your seat</span><span class="with">With Daskalos</span></div></div></div></div>';
+}
+
+/* 1 Calendar */
+var months=["Jan","Feb","Mar","Apr","May","Jun"];
+var evs={hg:[[0,"Scholarship push","Live",0],[1,"Open Day","13 Feb · done",1],[3,"Results week","Planned",0],[5,"Intake","Welcome kit",1]],
+         nv:[[1,"Webinar","Planned",0],[2,"Open Day","6 Mar · in studio",1],[4,"Deadline","Apply by 31 May",0]],
+         kb:[[0,"Campus launch","Live",0],[2,"Education fair","Kit due in 4 days",0],[3,"Open Day","17 Apr",1],[5,"Intake","Planned",0]]};
+function drawCal(){var h='<div class="mh">Campus</div>'+months.map(function(m){return '<div class="mh">'+m+' 2027</div>'}).join("");
+  Object.keys(C).forEach(function(k){var c=C[k];h+='<div class="cn"><span class="dot" style="background:'+c.c+';margin-top:5px"></span><span>'+c.short+'<small>'+c.city+' · approver in '+c.tz+'</small></span></div>';
+    for(var i=0;i<6;i++){h+='<div>';evs[k].forEach(function(e){if(e[0]===i){var big=e[3];
+      h+='<button class="ev'+(big?' big':'')+'" style="background:'+(big?c.c:c.light)+';color:'+(big?'#fff':c.c2)+'" data-ev="'+k+'|'+e[1]+'">'+e[1]+'<small>'+e[2]+'</small></button>'}});h+='</div>'}});
+  $("#cal").innerHTML=h;
+  $$("#cal .ev").forEach(function(b){b.addEventListener("click",function(){var p=b.dataset.ev.split("|");
+    if(p[1]==="Open Day"&&p[0]==="nv"){go(4)}else if(p[1]==="Open Day"&&p[0]==="hg"){go(7)}else if(p[0]==="kb"&&p[1]==="Education fair"){S.campus="kb";go(4)}else{S.kit=p[0];go(3)}})});
+}
+function drawNeeds(){
+  var n=[];
+  if(!S.approved)n.push(["5","Northvale Tech is reviewing Open Day","Sent 6:10 pm IST. It's "+lt(-10.5)+" in Boston, so Marcus should reply this morning, his time.",C.nv.c,"!"]);
+  if(S.fixedCount<2)n.push(["4","Open Day, March: "+(2-S.fixedCount)+" brand check"+(S.fixedCount===1?"":"s")+" failing","Text contrast and the parent line. Both can be fixed in one click.","#B42318","2"]);
+  n.push(["4kb","Kestrel Bay education fair kit is due in 4 days","Standee, brochure and WhatsApp card for the Delhi fair",C.kb.c,"4d"]);
+  $("#needs").innerHTML=n.map(function(x){return '<button class="item" data-n="'+x[0]+'"><span class="ic" style="background:'+x[3]+'1a;color:'+x[3]+'">'+x[4]+'</span><span><b>'+x[1]+'</b><span class="muted small">'+x[2]+'</span></span></button>'}).join("");
+  $("#needsBadge").textContent=n.length;
+  $$("#needs .item").forEach(function(b){b.addEventListener("click",function(){var d=b.dataset.n;if(d==="4kb"){S.campus="kb";go(4)}else{if(d==="4")S.campus="nv";go(+d)}})});
+}
+function drawLive(){$("#live").innerHTML=[["hg","Scholarship push","Harrowgate · 31 assets"],["kb","Campus launch","Kestrel Bay · 24 assets"],["nv","Open Day, March","Northvale · in studio"]].map(function(x){
+  return '<button class="t" data-k="'+x[0]+'"><div class="kvw">'+kv(x[0],{scrim:true,parent:x[0]!=="nv"})+'</div><p>'+x[1]+'<br><span>'+x[2]+'</span></p></button>'}).join("");
+  $$("#live .t").forEach(function(b){b.addEventListener("click",function(){S.campus=b.dataset.k;go(4)})});
+}
+function lt(off){var d=new Date(Date.UTC(2027,0,20,18,40));d=new Date(d.getTime()+off*3600e3);var h=d.getUTCHours(),m=d.getUTCMinutes();var ap=h>=12?"pm":"am";h=h%12||12;return h+":"+(m<10?"0":"")+m+" "+ap}
+
+/* 2 Brief */
+function drawBrief(){
+  $("#bCampus").innerHTML=Object.keys(C).map(function(k){return '<button class="pill" data-k="'+k+'" aria-pressed="'+(k===S.campus)+'"><span class="dot" style="background:'+C[k].c+'"></span>'+C[k].short+', '+C[k].city+'</button>'}).join("");
+  $$(".pills").forEach(function(g){$$(".pill",g).forEach(function(p){p.onclick=function(){
+    if(g.hasAttribute("data-single")){$$(".pill",g).forEach(function(x){x.setAttribute("aria-pressed","false")});p.setAttribute("aria-pressed","true")}
+    else p.setAttribute("aria-pressed",p.getAttribute("aria-pressed")==="true"?"false":"true");
+    if(p.dataset.k)S.campus=p.dataset.k;setup()}})});
+  setup();
+}
+function setup(){var c=C[S.campus];
+  $("#sKit").textContent="Brand kit: "+c.short+" (India)";
+  var ch=$$("#bCh .pill[aria-pressed=true]").map(function(p){return p.textContent});
+  var map={Instagram:["Post 4:5","Story 9:16"],WhatsApp:["WhatsApp card 1:1"],Email:["Email header 3:1"],Event:["Standee","A4 flyer"],Outdoor:["Hoarding 3:1","Bus shelter"],Print:["Brochure A4","Press half page"]};
+  var f=[];ch.forEach(function(x){f=f.concat(map[x]||[])});f.push("Web banner");
+  $("#sFmt").textContent=f.length+" formats from your channels";$("#sFmtL").textContent=f.join(" · ");
+  $("#sAppr").textContent="Approver: "+c.appr+", "+c.short+" brand team";
+  var diff=c.off<0?(-c.off)+" h behind India":c.off+" h ahead of India";
+  $("#sApprL").textContent=c.home+" · "+diff+". We'll send it when they're at work.";
+  var par=$("#bAud [data-parent]").getAttribute("aria-pressed")==="true";
+  $("#sParent").textContent=par?"Parent line required":"Parent line optional";
+  $("#sParentL").textContent=par?"Fees in ₹ and degree recognition, because parents are in the audience":"Add parents to the audience to require it";
+}
+
+/* 3 Kits */
+function drawKits(){
+  $("#kitTabs").innerHTML=Object.keys(C).map(function(k){return '<button class="tab" role="tab" data-k="'+k+'" aria-selected="'+(k===S.kit)+'"><span class="dot" style="background:'+C[k].c+'"></span>'+C[k].short+'</button>'}).join("");
+  $$("#kitTabs .tab").forEach(function(t){t.onclick=function(){S.kit=t.dataset.k;drawKits()}});
+  var c=C[S.kit];
+  $("#kitBody").innerHTML='<div class="grid g3">'+
+   '<div class="card"><h2>Lockup with the India layer</h2><div class="lockbox"><div class="cs"><span>Clear space = height of the mark</span></div><span class="mono" style="background:'+c.c+'">'+c.m+'</span><span class="nm">'+c.name+'<small>'+c.city+' campus</small></span></div>'+
+   '<p class="small muted" style="margin:12px 0 6px">Endorsement, always bottom right, never bigger than the city line:</p><div class="chip">With Daskalos</div>'+
+   '<p class="small muted" style="margin:12px 0 0">Home brand by '+c.short+', '+c.home+'. India layer by Daskalos.</p></div>'+
+   '<div class="card"><h2>Colour</h2><div class="sw">'+c.sw.map(function(s){return '<div><i style="background:'+s[1]+'"></i><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'}).join("")+'</div>'+
+   '<h2 style="margin-top:18px">Type</h2><div class="typeS" style="font-family:'+c.typeF+';font-weight:'+c.typeW+';color:'+c.c+(S.kit==="nv"?';text-transform:uppercase;font-size:28px':'')+'">Open Day</div><span class="small muted">Headlines: '+c.type+' · Body: Montserrat</span></div>'+
+   '<div class="card"><h2>Voice</h2><p style="margin:0 0 12px">'+c.voice+'</p><div class="dd"><div class="y"><b>Say</b>'+c.yes+'</div><div class="n"><b>Avoid</b>'+c.no+'</div></div>'+
+   '<h2 style="margin-top:18px">India notes</h2><ul class="clean small"><li>Fees in ₹ a year, never in pounds or dollars</li><li>One parent-facing line in every set</li><li>Show degree recognition, in plain words</li><li>English first. Hindi and Marathi WhatsApp cards on request</li></ul></div>'+
+   '</div><div class="card" style="margin-top:16px;display:flex;gap:14px;align-items:center"><span class="chip acc">Guardrails</span><span>These rules power the live brand checks in the Studio. Change a rule here and every open campaign is checked again.</span></div>';
+}
+
+/* 4 Studio */
+function checks(){var c=C[S.campus];return [
+  ["Logo and clear space","The mark has its full clear space in every format",true],
+  ["Colours from the "+c.short+" kit","3 colours, all in the kit",true],
+  ["Headline type",c.type,true],
+  ["Text contrast on the image",S.scrim?"7.4:1, easy to read":"3.1:1 on the light part of the image. Needs 4.5:1.",S.scrim,"Add a soft scrim","scrim"],
+  ["Parent line",S.parent?"Fees in ₹ and degree recognition are shown":"Parents are in the audience, but there's no line for them.",S.parent,"Add the suggested line","parent"]]}
+function drawStudio(){var c=C[S.campus];
+  $("#stTitle").textContent="Open Day, March";
+  $("#stSub").textContent=c.name+", "+c.city+" · Approver: "+c.appr+" in "+c.tz;
+  $("#swap").innerHTML='<span class="small muted" style="align-self:center;margin-right:4px">Same campaign, other kits:</span>'+Object.keys(C).map(function(k){return '<button class="tab" data-k="'+k+'" aria-selected="'+(k===S.campus)+'"><span class="dot" style="background:'+C[k].c+'"></span>'+C[k].short+'</button>'}).join("");
+  $$("#swap .tab").forEach(function(t){t.onclick=function(){S.campus=t.dataset.k;drawStudio();toast("Rebuilt with the "+C[S.campus].short+" kit. Brand checks run again.")}});
+  $("#kvMain").innerHTML=kv(S.campus,{scrim:S.scrim,parent:S.parent});
+  var ck=checks(),pass=ck.filter(function(x){return x[2]}).length;
+  $("#meter").style.width=(pass/ck.length*100)+"%";
+  $("#scoreTxt").textContent=pass+" of "+ck.length+" passed";
+  $("#checks").innerHTML=ck.map(function(x){return '<div class="check '+(x[2]?"pass":"fail")+'"><span class="i">'+(x[2]?"✓":"!")+'</span><div><b>'+x[0]+'</b><span class="muted">'+x[1]+'</span>'+(x[2]?'':'<br><button class="fix" data-fix="'+x[4]+'">'+x[3]+'</button>')+'</div></div>'}).join("");
+  $$("#checks .fix").forEach(function(b){b.onclick=function(){S[b.dataset.fix]=true;S.fixedCount=(S.scrim?1:0)+(S.parent?1:0);drawStudio();drawNeeds();
+    toast(b.dataset.fix==="scrim"?"Scrim added. All 12 formats updated.":"Parent line added from the kit. All 12 formats updated.")}});
+  var F=[["Post","4:5",4/5],["Story","9:16",9/16],["WhatsApp","1:1",1],["Standee","1:2.5",1/2.5],["A4 flyer","1:1.41",1/1.414],["Email header","3:1",3],["Web banner","1.91:1",1.91],["Hoarding","3:1",3]];
+  $("#formats").innerHTML=F.map(function(f){var w,h;if(f[2]>=1){w=150;h=Math.round(150/f[2])}else{h=150;w=Math.round(150*f[2])}
+    return '<div class="fmt"><div class="kvw" style="width:'+w+'px;height:'+h+'px;max-width:100%">'+kv(S.campus,{scrim:S.scrim,parent:S.parent})+'</div><b>'+f[0]+'</b><span>'+f[1]+'</span></div>'}).join("");
+  var all=pass===ck.length;$("#sendBtn").disabled=!all;
+  $("#sendBtn").textContent=all?"Send to "+c.appr.split(" ")[0]+" for approval":"Fix "+(ck.length-pass)+" check"+(ck.length-pass>1?"s":"")+" to send";
+  $("#kvVer").textContent="v"+(1+S.fixedCount)+" · edited just now";
+}
+$("#sendBtn").addEventListener("click",function(){var c=C[S.campus];var off=c.off;
+  var when=off<-8?"It's early morning in "+c.tz+". We'll nudge "+c.appr.split(" ")[0]+" at 9 am their time.":"Sent. "+c.appr.split(" ")[0]+" is at work now in "+c.tz+".";
+  toast(when);setTimeout(function(){go(5)},900)});
+
+/* 5 Approvals */
+function drawAppr(){var nvS=S.approved?'<span class="chip ok">Approved</span>':S.asked?'<span class="chip warn">1 change asked</span>':'<span class="chip warn">Waiting</span>';
+  var rows=[
+    ["nv","Open Day, March","Northvale Tech · 8 assets · Marcus Bell","Sent 6:10 pm IST",nvS,-10.5],
+    ["hg","Scholarship push","Harrowgate · 31 assets · Eleanor Hughes","v2 sent 6:05 pm IST",'<span class="chip acc">v2 in review</span>',-5.5],
+    ["kb","Campus launch","Kestrel Bay · 24 assets · Mia Thompson","Approved 9:20 am IST",'<span class="chip ok">Approved</span>',5.5]];
+  $("#apprList").innerHTML=rows.map(function(r){return '<div class="appr"><div class="th">'+kv(r[0],{scrim:true,parent:true})+'</div><div><b>'+r[1]+'</b><span class="when">'+r[2]+'</span>'+
+    '<div class="clock"><span>'+r[3]+'</span><span>Now in '+C[r[0]].tz+': <b>'+lt(r[5])+'</b></span></div></div><div class="st">'+r[4]+(r[0]==="nv"?'<br><button class="btn ghost" style="margin-top:8px;padding:6px 12px" data-go="6">Preview their view</button>':'')+'</div></div>'}).join("");
+  bindGo($("#apprList"));
+  $("#v1").innerHTML=kv("hg",{scrim:true,parent:true})+'<span class="pin" style="left:62%;top:30%"><span>1</span></span><span class="pin" style="left:6%;top:3%"><span>2</span></span>';
+  $("#v2").innerHTML=kv("hg",{scrim:true,parent:true});
+  $("#v2 .kv").style.filter="saturate(1.15)";
+}
+
+/* 6 Partner phone */
+var PF=[["Post 4:5",4/5],["Story 9:16",9/16],["WhatsApp 1:1",1],["Email header 3:1",3],["Standee",1/2.5],["A4 flyer",1/1.414],["Web banner",1.91],["Hoarding 3:1",3]];
+function drawPV(){var k="nv",c=C[k];
+  $("#pvTitle").textContent="Open Day, March · "+c.short;$("#pvClock").textContent=lt(c.off).replace(/ (am|pm)/,"");
+  $("#pvSub").textContent="What "+c.appr+" in "+c.tz+" sees: a link, no login.";
+  $("#car").innerHTML=PF.map(function(f,i){var w,h,max=240,maxh=300;if(f[1]>=1){w=max;h=Math.round(max/f[1])}else{h=maxh;w=Math.round(maxh*f[1])}
+    return '<div class="slide" data-i="'+i+'"><div class="kvw" style="width:'+w+'px;height:'+h+'px">'+kv(k,{scrim:true,parent:true})+'</div><p>'+f[0]+' · '+(i+1)+' of '+PF.length+'</p></div>'}).join("");
+  $("#dots").innerHTML=PF.map(function(){return "<i></i>"}).join("");
+  slide(0);
+  $("#doneScr").classList.toggle("on",S.approved||S.asked);
+}
+function slide(n){S.slide=(n+PF.length)%PF.length;$$("#car .slide").forEach(function(s,i){var d=i-S.slide;s.style.transform="translateX("+(d*110)+"%)";s.style.opacity=d===0?1:0;s.setAttribute("aria-hidden",d!==0)});
+  $$("#dots i").forEach(function(d,i){d.classList.toggle("on",i===S.slide)})}
+$("#prev").onclick=function(){slide(S.slide-1)};$("#next").onclick=function(){slide(S.slide+1)};
+(function(){var x0=null,car=$("#car");car.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
+  car.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)slide(S.slide+(dx<0?1:-1));x0=null})})();
+$("#apprBtn").onclick=function(){S.approved=true;S.asked=false;$("#doneT").textContent="Approved";$("#doneS").textContent="The Daskalos team has been told. Assets go live on 10 Feb.";$("#doneScr").classList.add("on");drawNeeds();toast("Marcus approved all 8 assets at "+lt(-10.5)+" in Boston.")};
+$("#askBtn").onclick=function(){$("#sheet").classList.add("on");$("#ask").focus()};
+$("#sheetX").onclick=function(){$("#sheet").classList.remove("on")};
+$("#sheetGo").onclick=function(){S.asked=true;$("#sheet").classList.remove("on");$("#doneT").textContent="Sent to the Daskalos team";$("#doneS").textContent="Ananya will see it at 9 am in Mumbai, with your note pinned to the "+PF[S.slide][0]+".";$("#doneScr").classList.add("on");toast("Change asked on the "+PF[S.slide][0]+".")};
+$("#doneScr").addEventListener("click",function(){S.approved=false;S.asked=false;$("#doneScr").classList.remove("on");drawNeeds()});
+
+/* 7 Results */
+function drawRes(){var d=[["Mumbai",168],["Pune",112],["Thane",58],["Nashik",41],["Surat",33]],max=168;
+  $("#bars").innerHTML=d.map(function(x){return '<div class="r"><span>'+x[0]+'</span><span class="tr"><i style="background:'+C.hg.c+'" data-w="'+(x[1]/max*100)+'"></i></span><b>'+x[1]+'</b></div>'}).join("");
+  requestAnimationFrame(function(){setTimeout(function(){$$("#bars i").forEach(function(i){i.style.width=i.dataset.w+"%"})},60)});
+}
+$("#reuse").onclick=function(){S.campus="kb";S.scrim=true;S.parent=true;S.fixedCount=2;go(4);toast("Parent-led idea carried over into the Kestrel Bay kit.")};
+$("#toStudio").onclick=function(){go(4)};
+
+/* routing */
+function go(n){n=+n||1;S.view=n;$$(".view").forEach(function(v){v.classList.toggle("on",+v.dataset.view===n)});
+  $$("aside .nav").forEach(function(b){if(+b.dataset.go===n)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  ({1:function(){drawCal();drawNeeds();drawLive()},2:drawBrief,3:drawKits,4:drawStudio,5:drawAppr,6:drawPV,7:drawRes})[n]();
+  $("#main").scrollTop=0}
+function bindGo(root){$$("[data-go]",root).forEach(function(b){b.onclick=function(){go(b.dataset.go)}})}
+bindGo(document);
+window.addEventListener("message",function(e){if(e.source!==window.parent||(e.origin!==location.origin&&location.origin!=="null"))return;var d=e.data||{};
+  if(d.dbs==="go"){if(d.reset){S.scrim=false;S.parent=false;S.fixedCount=0;S.approved=false;S.asked=false;S.campus="nv";S.kit="nv"}go(d.view)}});
+var q=new URLSearchParams(location.search);go(+q.get("view")||1);drawNeeds();
+})();
+</script>
+</body>
+</html>
